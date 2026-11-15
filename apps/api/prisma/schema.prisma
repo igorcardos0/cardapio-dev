@@ -1,0 +1,446 @@
+// Banco do Cardápio Pro — multi-tenant: toda entidade de restaurante carrega restaurantId.
+// Estruturas aninhadas e de leitura conjunta (tema, horários, itens, histórico...) ficam em JSONB.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PlatformSettings {
+  id            Int    @id @default(1)
+  nome          String
+  taxaTransacao Float
+  precos        Json
+  diasTrial     Int
+
+  @@map("platform_settings")
+}
+
+model User {
+  id           String      @id
+  email        String      @unique
+  nome         String
+  senhaHash    String
+  role         String // "dono" | "admin"
+  restaurantId String?
+  restaurant   Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  criadoEm     DateTime    @default(now()) @db.Timestamptz
+
+  @@map("users")
+}
+
+model Restaurant {
+  id              String   @id
+  slug            String   @unique
+  nome            String
+  descricao       String
+  segmento        String
+  logoUrl         String
+  capaUrl         String
+  tema            Json
+  telefone        String
+  whatsapp        String
+  email           String
+  dono            Json
+  endereco        Json
+  horarios        Json
+  status          String // ativo | suspenso | trial
+  plano           String // basico | profissional | premium
+  dataCriacao     DateTime @db.Timestamptz
+  aberturaManual  String
+  pedidosPausados Boolean  @default(false)
+  pedidoMinimo    Float
+  tempoPreparo    Int
+  nota            Float
+  avaliacoes      Int
+  entrega         Json
+  pagamento       Json
+  pixels          Json
+  orderCounter    Int      @default(1000)
+  /// v2 — operação real
+  cadastro        Json?
+  onboarding      Json?
+  impressao       Json?
+  whatsappConfig  Json?
+  /// SÓ servidor (mercadopagoAccessToken, metaToken, evolutionApiKey, agenteTokenHash) — nunca sai no mapper
+  segredos        Json?
+
+  users         User[]
+  categories    Category[]
+  products      Product[]
+  zones         DeliveryZone[]
+  customers     Customer[]
+  orders        Order[]
+  payments      Payment[]
+  coupons       Coupon[]
+  landing       LandingPage?
+  trackedLinks  TrackedLink[]
+  sessions      TrackingSession[]
+  events        FunnelEvent[]
+  funnelDaily   FunnelDaily[]
+  attributions  OrderAttribution[]
+  subscription  Subscription?
+  activity      ActivityLog[]
+  adSpend       AdSpend[]
+  printJobs     PrintJob[]
+  notifications NotificationLog[]
+
+  @@map("restaurants")
+}
+
+model Category {
+  id           String     @id
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  nome         String
+  icone        String
+  ordem        Int
+  ativa        Boolean    @default(true)
+
+  @@index([restaurantId])
+  @@map("categories")
+}
+
+model Product {
+  id                String     @id
+  restaurantId      String
+  restaurant        Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  categoryId        String
+  nome              String
+  descricao         String
+  preco             Float
+  precoPromocional  Float?
+  imagemUrl         String
+  selos             String[]
+  disponivel        Boolean    @default(true)
+  destaque          Boolean    @default(false)
+  ordem             Float
+  grupos            Json
+  setor             String? // cozinha | balcao | bar (null = cozinha)
+
+  @@index([restaurantId])
+  @@index([categoryId])
+  @@map("products")
+}
+
+model DeliveryZone {
+  id           String     @id
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  bairro       String
+  taxa         Float
+  tempoMin     Int
+  tempoMax     Int
+  ativa        Boolean    @default(true)
+
+  @@index([restaurantId])
+  @@map("delivery_zones")
+}
+
+model Customer {
+  id             String     @id
+  restaurantId   String
+  restaurant     Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  nome           String
+  telefone       String
+  enderecos      Json
+  totalPedidos   Int        @default(0)
+  totalGasto     Float      @default(0)
+  ticketMedio    Float      @default(0)
+  ultimoPedido   DateTime?  @db.Timestamptz
+  primeiroPedido DateTime?  @db.Timestamptz
+
+  @@index([restaurantId, telefone])
+  @@map("customers")
+}
+
+model Order {
+  id              String     @id
+  numero          Int
+  restaurantId    String
+  restaurant      Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  customerId      String
+  cliente         Json
+  itens           Json
+  tipo            String
+  mesa            String?
+  endereco        Json?
+  subtotal        Float
+  taxaEntrega     Float
+  desconto        Float
+  total           Float
+  cupom           String?
+  status          String
+  historico       Json
+  paymentId       String
+  metodoPagamento String
+  trocoPara       Float?
+  origem          Json
+  /** colunas desnormalizadas da origem para filtros e relatórios */
+  origemCanal     String
+  utmCampaign     String?
+  criadoEm        DateTime   @db.Timestamptz
+  observacao      String?
+  aoVivo          Boolean    @default(false)
+  canal           String     @default("sistema") // sistema | whatsapp
+  linkPagamento   String?
+
+  @@index([restaurantId, criadoEm])
+  @@index([status])
+  @@index([criadoEm])
+  @@index([customerId])
+  @@map("orders")
+}
+
+model Payment {
+  id             String     @id
+  orderId        String
+  restaurantId   String
+  restaurant     Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  metodo         String
+  status         String
+  valor          Float
+  taxaPlataforma Float
+  valorLiquido   Float
+  gateway        String
+  criadoEm       DateTime   @db.Timestamptz
+  pagoEm         DateTime?  @db.Timestamptz
+  txid           String?
+  e2eId          String?
+  copiaECola     String?
+  expiraEm       DateTime?  @db.Timestamptz
+  pixEventos     Json?
+  recuperadoPor  String?
+  bandeira       String?
+  ultimos4       String?
+  parcelas       Int?
+  conciliado     Boolean    @default(true)
+  qrCodeBase64   String?
+  provedor       String? // mock | mercadopago
+  provedorId     String?
+  linkPagamento  String?
+
+  @@index([restaurantId, criadoEm])
+  @@index([orderId])
+  @@index([status, expiraEm])
+  @@index([provedorId])
+  @@map("payments")
+}
+
+model Coupon {
+  id            String     @id
+  restaurantId  String
+  restaurant    Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  codigo        String
+  tipo          String
+  valor         Float
+  minimo        Float
+  validade      DateTime   @db.Timestamptz
+  usos          Int        @default(0)
+  limite        Int        @default(0)
+  ativo         Boolean    @default(true)
+  receitaGerada Float      @default(0)
+
+  @@unique([restaurantId, codigo])
+  @@map("coupons")
+}
+
+model LandingPage {
+  restaurantId    String     @id
+  restaurant      Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  ativa           Boolean    @default(true)
+  titulo          String
+  subtitulo       String
+  imagemFundoUrl  String
+  videoFundoUrl   String?
+  textoBotao      String
+  destaque        String?
+  mostrarHorario  Boolean    @default(true)
+  mostrarEndereco Boolean    @default(true)
+  mostrarWhatsapp Boolean    @default(true)
+
+  @@map("landing_pages")
+}
+
+model TrackedLink {
+  id              String     @id
+  restaurantId    String
+  restaurant      Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  nome            String
+  destino         String
+  productId       String?
+  preset          String
+  utm_source      String
+  utm_medium      String
+  utm_campaign    String
+  utm_content     String?
+  utm_term        String?
+  urlFinal        String
+  criadoEm        DateTime   @db.Timestamptz
+  cliques         Int        @default(0)
+  visitasCardapio Int        @default(0)
+  pedidos         Int        @default(0)
+  receita         Float      @default(0)
+  tendencia       Int[]
+
+  @@index([restaurantId])
+  @@map("tracked_links")
+}
+
+model TrackingSession {
+  sessionId     String     @id
+  restaurantId  String
+  restaurant    Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  utm_source    String?
+  utm_medium    String?
+  utm_campaign  String?
+  utm_content   String?
+  utm_term      String?
+  fbclid        String?
+  gclid         String?
+  ttclid        String?
+  referrer      String?
+  linkId        String?
+  paginaEntrada String
+  origem        String
+  dispositivo   String
+  primeiraVisita DateTime  @db.Timestamptz
+  ultimaVisita  DateTime   @db.Timestamptz
+  firstTouch    Json
+  lastTouch     Json
+
+  @@index([restaurantId])
+  @@map("tracking_sessions")
+}
+
+model FunnelEvent {
+  id           String     @id
+  tipo         String
+  em           DateTime   @db.Timestamptz
+  sessionId    String
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  meta         Json?
+
+  @@index([restaurantId, em])
+  @@index([sessionId])
+  @@map("funnel_events")
+}
+
+/// Agregado diário do funil (histórico importado / consolidado)
+model FunnelDaily {
+  id           Int        @id @default(autoincrement())
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  data         String // yyyy-MM-dd
+  origem       String
+  campanha     String?
+  counts       Json
+  mobile       Int
+  desktop      Int
+
+  @@index([restaurantId, data])
+  @@map("funnel_daily")
+}
+
+model OrderAttribution {
+  orderId          String     @id
+  restaurantId     String
+  restaurant       Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  sessionId        String
+  firstTouch       Json
+  lastTouch        Json
+  passouLanding    Boolean
+  linkId           String?
+  dispositivo      String
+  primeiraVisita   DateTime   @db.Timestamptz
+  minutosAteCompra Int
+
+  @@index([restaurantId])
+  @@map("order_attributions")
+}
+
+model Subscription {
+  restaurantId      String     @id
+  restaurant        Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  plano             String
+  valor             Float
+  status            String
+  proximoVencimento DateTime   @db.Timestamptz
+  trialAte          DateTime?  @db.Timestamptz
+  faturas           Json
+
+  @@map("subscriptions")
+}
+
+model ActivityLog {
+  id           String      @id
+  restaurantId String?
+  restaurant   Restaurant? @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  em           DateTime    @db.Timestamptz
+  autor        String
+  acao         String
+
+  @@index([restaurantId, em])
+  @@map("activity_log")
+}
+
+model AdSpend {
+  id           String     @id
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  campanha     String
+  plataforma   String
+  inicio       DateTime   @db.Timestamptz
+  fim          DateTime   @db.Timestamptz
+  valor        Float
+
+  @@index([restaurantId, inicio])
+  @@map("ad_spend")
+}
+
+/// Trabalho de impressão consumido pelo agente local (apps/print-agent)
+model PrintJob {
+  id           String     @id
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  orderId      String?
+  numero       Int?
+  impressoraId String
+  linhas       Json
+  largura      Int
+  status       String // pending | done | error
+  erro         String?
+  tentativas   Int        @default(0)
+  /// última vez que o agente recebeu o job (evita imprimir duas vezes enquanto ele ainda está imprimindo)
+  entregueEm   DateTime?  @db.Timestamptz
+  criadoEm     DateTime   @default(now()) @db.Timestamptz
+  impressoEm   DateTime?  @db.Timestamptz
+
+  @@index([restaurantId, status, criadoEm])
+  @@index([orderId])
+  @@map("print_jobs")
+}
+
+/// Log de mensagens (WhatsApp) enviadas/tentadas
+model NotificationLog {
+  id           String     @id
+  restaurantId String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  orderId      String?
+  canal        String     @default("whatsapp")
+  para         String
+  texto        String
+  status       String // enviado | erro | manual
+  erro         String?
+  criadoEm     DateTime   @default(now()) @db.Timestamptz
+
+  @@index([restaurantId, criadoEm])
+  @@index([orderId])
+  @@map("notification_log")
+}

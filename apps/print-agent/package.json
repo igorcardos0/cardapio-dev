@@ -1,0 +1,20 @@
+{
+  "name": "@cardapio/print-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agente local de impressão do Cardápio Pro: busca as comandas na API e imprime direto na térmica (ESC/POS em rede ou impressora do Windows)",
+  "main": "dist/index.js",
+  "bin": { "cardapio-print-agent": "dist/index.js" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "teste": "node dist/index.js --teste",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^5.9.3"
+  }
+}

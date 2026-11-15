@@ -1,0 +1,25 @@
+{
+  "name": "@cardapio/shared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Tipos de domínio, regras puras, catálogo e gerador de dados de exemplo compartilhados entre web e API",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./*": { "types": "./dist/*.d.ts", "default": "./dist/*.js" }
+  },
+  "typesVersions": { "*": { "*": ["dist/*.d.ts"] } },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "date-fns": "^4.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
+}

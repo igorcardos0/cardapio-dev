@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Cardápio Pro — Apresentação</title>
+
+<link href="fonts/jakarta.css" rel="stylesheet" />
+<style>
+  @page { size: 297mm 210mm; margin: 0; }
+  :root {
+    --brand: #ea580c; --brand-dark: #c2410c; --brand-soft: #fff1e7; --ink: #18181b; --muted: #5b5b66;
+    --line: #ececef; --bg: #fafaf9; --ok: #059669;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9e9ec; }
+  body { font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 297mm; height: 210mm; position: relative; overflow: hidden; background: var(--bg); page-break-after: always; break-after: page; padding: 15mm 16mm 13mm; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  @media screen { .slide { margin: 10mm auto; box-shadow: 0 10px 30px rgba(0,0,0,.12); } }
+
+  /* tipografia */
+  .eyebrow { font-size: 9.5pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin-bottom: 3mm; }
+  h1 { font-size: 34pt; line-height: 1.04; letter-spacing: -.02em; font-weight: 800; }
+  h2 { font-size: 23pt; line-height: 1.1; letter-spacing: -.015em; font-weight: 800; margin-bottom: 2.5mm; }
+  h3 { font-size: 12pt; font-weight: 700; margin-bottom: 1.2mm; }
+  p { font-size: 10.5pt; line-height: 1.5; color: var(--muted); }
+  .lead { font-size: 12pt; line-height: 1.5; color: var(--muted); max-width: 175mm; }
+  strong { color: var(--ink); font-weight: 700; }
+  .hl { color: var(--brand); }
+  ul.check { list-style: none; display: grid; gap: 2mm; }
+  ul.check li { font-size: 10pt; line-height: 1.45; color: var(--muted); padding-left: 6mm; position: relative; }
+  ul.check li::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 3.4mm; height: 3.4mm; border-radius: 50%; background: var(--brand-soft) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 12.5l4 4 8-9' fill='none' stroke='%23ea580c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/70% no-repeat; }
+  ul.check.tight { gap: 1.2mm; }
+  ul.check.tight li { font-size: 9.4pt; }
+
+  /* layout */
+  .row { display: flex; gap: 8mm; }
+  .grow { flex: 1; min-width: 0; }
+  .head { margin-bottom: 7mm; }
+  .footer { position: absolute; left: 16mm; right: 16mm; bottom: 7mm; display: flex; justify-content: space-between; font-size: 8pt; color: #a1a1aa; }
+  .logo { display: inline-flex; align-items: center; gap: 2.2mm; font-weight: 800; font-size: 12pt; color: var(--ink); }
+  .logo i { width: 7mm; height: 7mm; border-radius: 2mm; background: var(--brand); display: inline-flex; align-items: center; justify-content: center; }
+  .logo i svg { width: 4.4mm; height: 4.4mm; }
+  .logo b { color: var(--brand); }
+
+  /* cartões */
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 4mm; padding: 5mm; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  .card p { font-size: 9.4pt; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
+  .icon { width: 9mm; height: 9mm; border-radius: 2.6mm; background: var(--brand-soft); color: var(--brand); display: flex; align-items: center; justify-content: center; margin-bottom: 3mm; }
+  .icon svg { width: 5mm; height: 5mm; }
+  .tag { display: inline-block; font-size: 7.5pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: .8mm 2.2mm; border-radius: 10mm; background: var(--brand-soft); color: var(--brand-dark); }
+  .tag.ok { background: #e7f8f1; color: var(--ok); }
+  .tag.soon { background: #eef2ff; color: #4338ca; }
+  .tag.dark { background: #27272a; color: #fff; }
+
+  /* molduras */
+  .phone { flex: none; width: 52mm; border-radius: 7mm; background: #111; padding: 1.6mm; box-shadow: 0 8px 22px rgba(0,0,0,.18); position: relative; }
+  .phone img { display: block; width: 100%; border-radius: 5.6mm; aspect-ratio: 390 / 844; object-fit: cover; object-position: top; }
+  .phone.sm { width: 43mm; border-radius: 6mm; padding: 1.3mm; }
+  .phone.sm img { border-radius: 4.8mm; }
+  .phone.xs { width: 37mm; border-radius: 5.4mm; padding: 1.2mm; }
+  .phone.xs img { border-radius: 4.3mm; }
+  .cap { font-size: 8pt; color: #8a8a94; text-align: center; margin-top: 2mm; font-weight: 600; }
+  .browser { border-radius: 3mm; overflow: hidden; background: #fff; border: 1px solid #dedee3; box-shadow: 0 8px 24px rgba(0,0,0,.10); }
+  .browser .bar { height: 5.5mm; background: #f2f2f4; border-bottom: 1px solid #e4e4e7; display: flex; align-items: center; gap: 1.2mm; padding: 0 2.5mm; }
+  .browser .bar span { width: 1.7mm; height: 1.7mm; border-radius: 50%; background: #d4d4d8; }
+  .browser .bar em { margin-left: 3mm; font-style: normal; font-size: 6.5pt; color: #8a8a94; background: #fff; border: 1px solid #e4e4e7; border-radius: 1.5mm; padding: .3mm 3mm; }
+  .browser img { display: block; width: 100%; object-fit: cover; object-position: top left; }
+  .shot { border-radius: 3mm; border: 1px solid #dedee3; box-shadow: 0 6px 18px rgba(0,0,0,.10); background: #fff; display: block; }
+
+  /* capa */
+  .cover { background: radial-gradient(120% 90% at 85% 10%, #ffe2cc 0%, #fff7f1 38%, #fafaf9 70%); }
+  .cover h1 { font-size: 44pt; }
+  .pill { display: inline-flex; align-items: center; gap: 2mm; font-size: 9pt; font-weight: 600; color: var(--brand-dark); background: #fff; border: 1px solid #fed7aa; border-radius: 10mm; padding: 1.3mm 3.5mm; }
+  .stat { font-size: 22pt; font-weight: 800; color: var(--brand); letter-spacing: -.02em; }
+
+  /* jornada */
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3.5mm; }
+  .step { position: relative; }
+  .step .n { width: 7mm; height: 7mm; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; font-size: 9pt; display: flex; align-items: center; justify-content: center; margin-bottom: 2.5mm; }
+  .step .phone { margin: 0 auto 3mm; }
+
+  .dark { background: #141416; color: #fff; }
+  .dark p, .dark .lead, .dark ul.check li { color: #c4c4cc; }
+  .dark strong, .dark h2, .dark h3 { color: #fff; }
+  .dark .card { background: #1d1d21; border-color: #2c2c32; }
+  .dark .footer { color: #6b6b75; }
+
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 3.5mm; padding: 3.5mm 4mm; }
+  .kpi b { display: block; font-size: 15pt; letter-spacing: -.01em; }
+  .kpi span { font-size: 8.2pt; color: var(--muted); }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 9.6pt; }
+  table.cmp th, table.cmp td { padding: 2.4mm 3mm; border-bottom: 1px solid var(--line); text-align: left; }
+  table.cmp th { font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; color: #8a8a94; }
+  table.cmp td.y { color: var(--ok); font-weight: 700; }
+  table.cmp td.n { color: #b91c1c; font-weight: 600; }
+  .note { font-size: 8.4pt; color: #8a8a94; }
+  .nosb { overflow: hidden; }
+  .nosb img { width: 121.7%; max-width: none; margin-left: -21.7%; }
+  .chips { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .chips span { font-size: 9pt; font-weight: 600; background: #fff; border: 1px solid var(--line); border-radius: 10mm; padding: 1.4mm 3.6mm; }
+</style>
+</head>
+<body>
+
+<!-- 1. CAPA -->
+<section class="slide cover">
+  <div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M12 4V3"/><path d="M4 15h16l-1.5 5h-13z"/></svg></i>Cardápio<b>Pro</b></div>
+  <div class="row" style="flex:1; align-items:center; gap:6mm">
+    <div class="grow">
+      <span class="pill">Cardápio digital · PDV · Marketing com rastreamento</span>
+      <h1 style="margin:6mm 0 5mm; font-size:35pt">Mais pedidos diretos.<br/><span class="hl">Gestão em um só lugar.</span><br/>Cada venda com origem.</h1>
+      <p class="lead">Uma plataforma para restaurantes venderem pelo próprio canal — sem comissão por pedido — com cardápio bonito no celular, painel de pedidos (PDV) em tempo real e rastreamento do anúncio até o Pix pago.</p>
+      <div class="row" style="gap:10mm; margin-top:9mm">
+        <div><div class="stat">0%</div><p>comissão por pedido</p></div>
+        <div><div class="stat">R$ 130</div><p>por mês, por restaurante</p></div>
+        <div><div class="stat">Ponta a ponta</div><p>do anúncio ao Pix pago</p></div>
+      </div>
+    </div>
+    <div style="position:relative; width:128mm; height:150mm; flex:none">
+      <div class="browser" style="position:absolute; left:0; top:22mm; width:118mm"><div class="bar"><span></span><span></span><span></span><em>painel · pedidos</em></div><img src="../prints/d03-kanban.png" style="height:64mm" /></div>
+      <div class="phone" style="position:absolute; right:0; top:2mm; width:50mm"><img src="../prints/m02-cardapio.png" /></div>
+      <div class="phone sm" style="position:absolute; left:6mm; bottom:0; width:40mm"><img src="../prints/m10-pix.png" /></div>
+    </div>
+  </div>
+  <div class="footer"><span>Apresentação do produto</span><span>2026</span></div>
+</section>
+
+<!-- 2. PROBLEMA E SOLUÇÃO -->
+<section class="slide">
+  <div class="head"><div class="eyebrow">Por que existe</div><h2>O restaurante vende, mas não controla o canal nem sabe o que dá lucro</h2></div>
+  <div class="grid3">
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 5L5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></div><h3>Comissão alta nos marketplaces</h3><p>Plataformas de delivery ficam com uma fatia grande de cada pedido e ainda são donas da relação com o cliente.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div><h3>Anúncio sem medição</h3><p>Investe em Instagram, Google e TikTok, mas não sabe qual campanha virou venda — nem o retorno real do dinheiro investido.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div><h3>Operação espalhada</h3><p>Pedido no WhatsApp, anotação no papel, Pix conferido no app do banco. Erros, atrasos e nenhuma métrica para melhorar.</p></div>
+  </div>
+  <div class="card" style="margin-top:6mm; background:var(--ink); border-color:var(--ink); padding:7mm 8mm">
+    <div class="row" style="align-items:center; gap:10mm">
+      <div style="flex:none"><div class="eyebrow" style="color:#fdba74">A solução</div><h2 style="color:#fff; margin:0">Cardápio Pro</h2></div>
+      <div class="grid3 grow" style="gap:6mm">
+        <div><h3 style="color:#fff">Canal próprio</h3><p style="color:#c4c4cc">Cardápio digital e landing page com a identidade do restaurante, pedido e pagamento sem comissão.</p></div>
+        <div><h3 style="color:#fff">PDV integrado</h3><p style="color:#c4c4cc">Pedidos chegam na hora com aviso sonoro, fila em kanban, comanda impressa e acompanhamento do cliente.</p></div>
+        <div><h3 style="color:#fff">Marketing com ROI</h3><p style="color:#c4c4cc">Links de campanha rastreados, atribuição por anúncio e relatórios de funil para investir onde dá retorno.</p></div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:8mm">
+    <h3 style="margin-bottom:3mm">Feito para o food service de bairro</h3>
+    <div class="chips"><span>Hamburguerias</span><span>Pizzarias</span><span>Japonês</span><span>Açaí e sorvete</span><span>Marmitas e fit</span><span>Padarias e cafés</span><span>Bares e lanchonetes</span><span>Restaurantes com salão</span></div>
+    <p style="margin-top:4mm; max-width:220mm">Um sistema único para três públicos: <strong>quem pede</strong> (celular e computador), <strong>quem atende</strong> (painel e PDV do restaurante) e <strong>quem administra</strong> a operação de vários restaurantes.</p>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>2</span></div>
+</section>
+
+<!-- 3. JORNADA -->
+<section class="slide">
+  <div class="head"><div class="eyebrow">Como funciona</div><h2>Do anúncio ao pedido na cozinha, sem perder o rastro</h2><p class="lead">O cliente clica no anúncio, cai na landing do restaurante, monta o pedido, paga com Pix e o restaurante recebe na hora — sabendo exatamente de qual campanha veio a venda.</p></div>
+  <div class="steps" style="flex:1; align-items:start">
+    <div class="step"><div class="n">1</div><div class="phone xs"><img src="../prints/m01-landing.png" /></div><h3>Anúncio → landing</h3><p style="font-size:8.8pt">Página de entrada do restaurante, feita para anúncios e link da bio.</p></div>
+    <div class="step"><div class="n">2</div><div class="phone xs"><img src="../prints/m02-cardapio.png" /></div><h3>Cardápio</h3><p style="font-size:8.8pt">Fotos, destaques, busca e categorias. A origem da visita segue junto.</p></div>
+    <div class="step"><div class="n">3</div><div class="phone xs"><img src="../prints/m04-produto.png" /></div><h3>Monta o pedido</h3><p style="font-size:8.8pt">Adicionais, ponto da carne, observações e preço recalculado na hora.</p></div>
+    <div class="step"><div class="n">4</div><div class="phone xs"><img src="../prints/m10-pix.png" /></div><h3>Paga com Pix</h3><p style="font-size:8.8pt">QR Code e copia-e-cola, cartão online ou pagamento na entrega.</p></div>
+    <div class="step"><div class="n">5</div><div class="phone xs"><img src="../prints/m12-acompanhamento-em-preparo.png" /></div><h3>Acompanha</h3><p style="font-size:8.8pt">Status ao vivo: recebido, em preparo, saiu para entrega, entregue.</p></div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>3</span></div>
+</section>
+
+<!-- 4. CLIENTE 1 -->
+<section class="slide">
+  <div class="row" style="flex:1; gap:9mm">
+    <div style="width:88mm; flex:none">
+      <div class="eyebrow">Para quem pede · celular e web</div>
+      <h2>Um cardápio que dá vontade de pedir</h2>
+      <p style="margin-bottom:5mm">Pensado primeiro para o celular, com a cara de cada restaurante: cores, fonte, logo e capa próprias. No computador vira um cardápio largo com a sacola sempre visível.</p>
+      <ul class="check">
+        <li><strong>Fotos grandes</strong> e selos: mais pedido, novo, promoção (-15%), vegano, picante.</li>
+        <li><strong>Busca instantânea</strong> e abas de categorias que acompanham a rolagem.</li>
+        <li><strong>Destaques</strong> em carrossel para empurrar combos e itens de maior margem.</li>
+        <li><strong>Adicionais inteligentes</strong>: escolhas obrigatórias, mínimo e máximo, preço somado na hora.</li>
+        <li><strong>Esgotado</strong> com um toque no painel — some do pedido na mesma hora.</li>
+        <li><strong>Aberto/fechado automático</strong> pelo horário, com opção de agendar o pedido.</li>
+      </ul>
+    </div>
+    <div class="grow" style="display:flex; gap:5mm; align-items:flex-start; justify-content:flex-end">
+      <div><div class="phone sm"><img src="../prints/m02-cardapio.png" /></div><div class="cap">Capa, nota e tempo de entrega</div></div>
+      <div style="margin-top:12mm"><div class="phone sm"><img src="../prints/m03-cardapio-lista.png" /></div><div class="cap">Categorias e produtos</div></div>
+      <div><div class="phone sm"><img src="../prints/m04-produto-topo.png" /></div><div class="cap">Produto com foto grande</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>4</span></div>
+</section>
+
+<!-- 5. CLIENTE 2: SACOLA E CHECKOUT -->
+<section class="slide">
+  <div class="head" style="margin-bottom:5mm"><div class="eyebrow">Para quem pede · finalizando</div><h2>Checkout curto, sem cadastro e com Pix na hora</h2></div>
+  <div class="row" style="gap:4mm; align-items:flex-start; justify-content:space-between">
+    <div><div class="phone xs" style="width:40mm"><img src="../prints/m06-sacola.png" /></div><div class="cap">Sacola com cupom</div></div>
+    <div><div class="phone xs" style="width:40mm"><img src="../prints/m08-checkout-entrega.png" /></div><div class="cap">Entrega por bairro</div></div>
+    <div><div class="phone xs" style="width:40mm"><img src="../prints/m09-checkout-pagamento.png" /></div><div class="cap">Formas de pagamento</div></div>
+    <div><div class="phone xs" style="width:40mm"><img src="../prints/m09b-checkout-cartao.png" /></div><div class="cap">Cartão com bandeira</div></div>
+    <div><div class="phone xs" style="width:40mm"><img src="../prints/m10-pix.png" /></div><div class="cap">Pix com QR e prazo</div></div>
+    <div><div class="phone xs" style="width:40mm"><img src="../prints/m11-acompanhamento.png" /></div><div class="cap">Pagamento aprovado</div></div>
+  </div>
+  <div class="grid4" style="margin-top:6mm">
+    <div><h3>Sem cadastro</h3><p style="font-size:9pt">Só nome e WhatsApp. Os dados ficam salvos para o próximo pedido.</p></div>
+    <div><h3>Taxa por bairro</h3><p style="font-size:9pt">Calcula a entrega pela zona; bairro fora da área é bloqueado. Retirada e mesa também.</p></div>
+    <div><h3>Pix, cartão ou na entrega</h3><p style="font-size:9pt">Pix com QR e contador de 15 min, cartão com parcelas, dinheiro com troco.</p></div>
+    <div><h3>Cupons e pedido mínimo</h3><p style="font-size:9pt">Validação automática de cupom, mínimo, validade e limite de usos.</p></div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>5</span></div>
+</section>
+
+<!-- 6. PERSONALIZAÇÃO -->
+<section class="slide">
+  <div class="row" style="flex:1; gap:8mm">
+    <div style="width:80mm; flex:none">
+      <div class="eyebrow">Identidade de cada restaurante</div>
+      <h2>Cada restaurante com a sua cara</h2>
+      <p style="margin-bottom:5mm">O dono ajusta cor, modo claro ou escuro, cantos, fonte, logo, capa e layout (lista ou grade) e vê o resultado ao vivo num celular dentro do painel. Ao salvar, o cardápio público muda na hora.</p>
+      <ul class="check tight">
+        <li>Paletas prontas por segmento: hamburgueria, japonês, pizzaria, açaí, marmita, padaria.</li>
+        <li>Aviso automático de contraste quando o texto fica ilegível.</li>
+        <li>QR Code do cardápio pronto para imprimir na mesa e no balcão.</li>
+      </ul>
+      <div class="browser" style="margin-top:6mm"><div class="bar"><span></span><span></span><span></span><em>painel · aparência</em></div><img src="../prints/07-painel-aparencia.png" style="height:44mm" /></div>
+    </div>
+    <div class="grow" style="display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap:4mm; align-items:start; align-content:start">
+      <div class="browser" style="grid-column: span 2"><div class="bar"><span></span><span></span><span></span><em>brasa-burger</em></div><img src="../prints/03-cardapio-desktop-brasa.png" style="height:78mm; object-position: top center" /></div>
+      <div class="browser"><div class="bar"><span></span><span></span><span></span><em>sakura-sushi · modo escuro</em></div><img src="../prints/04-cardapio-sakura-escuro.png" style="height:63mm; object-position: top center" /></div>
+      <div style="display:flex; gap:4mm; justify-content:center">
+        <div class="phone xs" style="width:31mm"><img src="../prints/14-mobile-acai.png" /></div>
+        <div class="phone xs" style="width:31mm"><img src="../prints/15-mobile-landing-nonna.png" /></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>6</span></div>
+</section>
+
+<!-- 7. PDV: RECEBENDO -->
+<section class="slide">
+  <div class="head" style="margin-bottom:5mm"><div class="eyebrow">Para o restaurante · PDV</div><h2>O pedido chega na hora — com som, aviso e destaque</h2></div>
+  <div class="row" style="gap:7mm; flex:1">
+    <div class="grow">
+      <div class="browser nosb"><div class="bar"><span></span><span></span><span></span><em>painel · pedidos</em></div><img src="../prints/d01-painel-pedido-chegando.png" style="height:96mm" /></div>
+      <div class="grid3" style="margin-top:5mm">
+        <div><h3>Aviso sonoro + notificação</h3><p style="font-size:9pt">Bipe, aviso na tela com botão "Ver" e contador no sino e no menu. Funciona com o painel aberto em outra aba.</p></div>
+        <div><h3>Pagamento conferido</h3><p style="font-size:9pt">O Pix já chega marcado como pago. Nada de conferir comprovante no app do banco.</p></div>
+        <div><h3>Pausar pedidos</h3><p style="font-size:9pt">Um botão para parar de receber pedidos em horário de pico ou imprevisto.</p></div>
+      </div>
+    </div>
+    <div style="width:74mm; flex:none">
+      <img class="shot" src="../prints/d02-detalhe-recorte.png" style="width:74mm; height:134mm; object-fit:cover; object-position:top" />
+      <p class="note" style="margin-top:2mm">Detalhe do pedido com a <strong>jornada</strong>: clicou no anúncio do Facebook, viu o produto, pagou.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>7</span></div>
+</section>
+
+<!-- 8. PDV: OPERAÇÃO -->
+<section class="slide">
+  <div class="head" style="margin-bottom:5mm"><div class="eyebrow">Para o restaurante · PDV</div><h2>Fila de produção visual, comanda e uso no celular</h2></div>
+  <div class="row" style="gap:6mm; flex:1; align-items:flex-start">
+    <div class="grow">
+      <div class="browser nosb"><div class="bar"><span></span><span></span><span></span><em>painel · kanban</em></div><img src="../prints/d03-kanban.png" style="height:72mm" /></div>
+      <div class="grid2" style="margin-top:5mm">
+        <div class="card"><h3>Kanban arrasta e solta</h3><p>Novo → Em preparo → Pronto → Em entrega → Concluído. Cada mudança avisa o cliente na tela de acompanhamento automaticamente.</p></div>
+        <div class="card"><h3>Lista com busca e filtros</h3><p>Abas com contadores, busca por número, cliente ou endereço, filtros por período, tipo e pagamento. Atalhos de teclado.</p></div>
+      </div>
+    </div>
+    <div style="width:52mm; flex:none; text-align:center">
+      <img class="shot" src="../prints/d04-comanda.png" style="width:52mm; margin:0 auto" />
+      <div class="cap">Comanda térmica 80 mm</div>
+    </div>
+    <div style="flex:none; display:flex; gap:3mm">
+      <div><div class="phone xs" style="width:34mm"><img src="../prints/d07-painel-mobile-pedidos.png" /></div><div class="cap">Pedidos no celular</div></div>
+      <div><div class="phone xs" style="width:34mm"><img src="../prints/d08-painel-mobile-dashboard.png" /></div><div class="cap">Resumo do dia</div></div>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>8</span></div>
+</section>
+
+<!-- 9. GESTÃO DO CARDÁPIO -->
+<section class="slide">
+  <div class="head" style="margin-bottom:5mm"><div class="eyebrow">Para o restaurante · gestão</div><h2>Cardápio, landing, entregas e cupons sem depender de ninguém</h2></div>
+  <div class="row" style="gap:6mm">
+    <div class="grow"><div class="browser nosb"><div class="bar"><span></span><span></span><span></span><em>painel · cardápio</em></div><img src="../prints/d05-cardapio-editor.png" style="height:74mm" /></div></div>
+    <div class="grow"><div class="browser nosb"><div class="bar"><span></span><span></span><span></span><em>painel · landing page</em></div><img src="../prints/d06-landing-editor.png" style="height:74mm" /></div></div>
+  </div>
+  <div class="grid4" style="margin-top:6mm">
+    <div class="card"><h3>Cardápio</h3><p>Categorias e produtos com arrastar para ordenar, foto, promoção, selos, adicionais e "esgotou" com um toque.</p></div>
+    <div class="card"><h3>Landing de anúncio</h3><p>Título, foto, selo de oferta e botão "Fazer pedido", com prévia ao vivo e QR Code.</p></div>
+    <div class="card"><h3>Entregas</h3><p>Taxa e tempo por bairro, retirada no balcão, pedido na mesa, pedido mínimo e tempo de preparo.</p></div>
+    <div class="card"><h3>Clientes e cupons</h3><p>Histórico de cada cliente, total gasto, ticket médio e cupons com desempenho de uso.</p></div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>9</span></div>
+</section>
+
+<!-- 10. TRÁFEGO PAGO E ROI -->
+<section class="slide dark">
+  <div class="head" style="margin-bottom:5mm"><div class="eyebrow" style="color:#fdba74">Marketing com rastreamento</div><h2>Saber qual anúncio vendeu — e quanto voltou</h2><p class="lead" style="max-width:none">Cada campanha recebe um link rastreado. O sistema guarda a origem da visita do clique até o pagamento, inclusive passando pela landing, e soma cliques, pedidos e faturamento por campanha.</p></div>
+  <div class="row" style="gap:6mm; flex:1">
+    <div class="grow">
+      <div class="browser nosb"><div class="bar"><span></span><span></span><span></span><em>painel · links rastreados</em></div><img src="../prints/09-painel-links-rastreados.png" style="height:94mm; object-position: left 88%" /></div>
+    </div>
+    <div style="width:92mm; flex:none">
+      <ul class="check">
+        <li><strong>Gerador de links</strong> com presets: Instagram Stories e Feed, Facebook Ads, Google Ads, TikTok, WhatsApp, site próprio e QR de mesa.</li>
+        <li><strong>Por campanha:</strong> cliques, visitas, pedidos, faturamento, ticket e conversão.</li>
+        <li><strong>Jornada de cada pedido:</strong> "clicou no anúncio → visitou a landing → viu o produto → pagou o Pix".</li>
+        <li><strong>Primeiro × último toque</strong> e comparação com landing × direto no cardápio.</li>
+        <li><strong>Pixels</strong> do Meta, GA4 e Google Ads preparados para os eventos de compra.</li>
+      </ul>
+      <div class="card" style="margin-top:5mm">
+        <h3>ROI na ponta do lápis</h3>
+        <p>Com o investimento de cada campanha informado (ou importado das plataformas de anúncio), o painel mostra <strong>custo por pedido, ROAS e lucro por campanha</strong> — para cortar o que não dá retorno e escalar o que vende.</p>
+        <span class="tag soon" style="margin-top:2.5mm">Próxima etapa</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>10</span></div>
+</section>
+
+<!-- 11. RELATÓRIOS -->
+<section class="slide">
+  <div class="head" style="margin-bottom:5mm"><div class="eyebrow">Indicadores</div><h2>Números para melhorar o trabalho todo dia</h2></div>
+  <div class="row" style="gap:6mm; flex:1">
+    <div style="width:150mm; flex:none">
+      <div class="browser nosb"><div class="bar"><span></span><span></span><span></span><em>painel · relatórios</em></div><img src="../prints/08-painel-relatorios.png" style="height:122mm" /></div>
+    </div>
+    <div class="grow">
+      <h3>Disponível hoje</h3>
+      <ul class="check tight" style="margin-bottom:5mm">
+        <li>Faturamento, pedidos, ticket médio e cancelamento, com comparação ao período anterior.</li>
+        <li>Funil completo: landing → cardápio → sacola → checkout → Pix → pago.</li>
+        <li>Vendas por forma de pagamento, origem e campanha.</li>
+        <li>Horários de pico (dia × hora) e produtos mais e menos vendidos.</li>
+        <li>Exportação em CSV.</li>
+      </ul>
+      <h3>Métricas de operação <span class="tag soon" style="vertical-align:middle">Próxima etapa</span></h3>
+      <ul class="check tight">
+        <li><strong>Tempo de preparo estimado × real</strong> por pedido, produto e horário.</li>
+        <li>Tempo de entrega e atraso em cada etapa (aceite, preparo, saída).</li>
+        <li>Alertas de pedido atrasado e ranking dos itens que mais seguram a cozinha.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>11</span></div>
+</section>
+
+<!-- 12. ADMIN -->
+<section class="slide">
+  <div class="head" style="margin-bottom:5mm"><div class="eyebrow">Para a operação da plataforma</div><h2>Torre de controle de todos os restaurantes</h2></div>
+  <div class="grid2" style="gap:5mm">
+    <div class="browser"><div class="bar"><span></span><span></span><span></span><em>admin · visão geral</em></div><img src="../prints/10-admin-dashboard.png" style="height:62mm" /></div>
+    <div class="browser"><div class="bar"><span></span><span></span><span></span><em>admin · Pix trackeado</em></div><img src="../prints/12-admin-pix.png" style="height:62mm" /></div>
+    <div class="browser"><div class="bar"><span></span><span></span><span></span><em>admin · tracking e atribuição</em></div><img src="../prints/11-admin-tracking.png" style="height:44mm" /></div>
+    <div>
+      <ul class="check tight">
+        <li><strong>Visão geral:</strong> pedidos, volume transacionado, receita recorrente e ranking de restaurantes.</li>
+        <li><strong>Novo restaurante em 5 passos</strong>, já com cardápio de exemplo, landing e tema do segmento.</li>
+        <li><strong>Pix trackeado:</strong> cada cobrança do QR gerado ao pagamento confirmado, com tempo até pagar.</li>
+        <li><strong>Pagamentos e conciliação</strong>, assinaturas, faturas e inadimplência.</li>
+        <li><strong>Entrar como restaurante</strong> para dar suporte vendo exatamente o que o dono vê.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>12</span></div>
+</section>
+
+<!-- 13. SERVIÇOS -->
+<section class="slide">
+  <div class="head"><div class="eyebrow">Além do sistema</div><h2>Páginas de venda e tráfego pago feitos por nós</h2><p class="lead">O restaurante não precisa saber de marketing. A gente cria e mantém as páginas de venda, roda as campanhas e mostra o resultado com o rastreamento da própria plataforma.</p></div>
+  <div class="grid3" style="flex:1; align-items:stretch">
+    <div class="card" style="display:flex; flex-direction:column">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 14h8"/></svg></div>
+      <h3>Página de venda do restaurante</h3>
+      <p>Desenvolvemos a página de venda da hamburgueria ou do restaurante. Na mensalidade, ela é atualizada por nós sempre que precisar: novo cardápio, promoção da semana, fotos, datas especiais.</p>
+      <div class="phone xs" style="width:30mm; margin:5mm auto 0"><img src="../prints/m01-landing.png" /></div>
+    </div>
+    <div class="card" style="display:flex; flex-direction:column">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+      <h3>Novas páginas a custo baixo</h3>
+      <p>Lançou um combo, abriu uma unidade, vai fazer evento? Uma nova página de venda sai rápido e por um valor baixo — cada uma com seu link rastreado para medir o resultado separado.</p>
+      <ul class="check tight" style="margin-top:4mm">
+        <li>Página por campanha ou produto</li>
+        <li>Mesma identidade visual</li>
+        <li>QR Code para material impresso</li>
+      </ul>
+    </div>
+    <div class="card" style="display:flex; flex-direction:column">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg></div>
+      <h3>Gestão de tráfego pago</h3>
+      <p>Campanhas no Instagram, Facebook, Google e TikTok apontando para a página de venda. O rastreamento mostra pedidos e faturamento por anúncio: ROI de verdade, não só curtida e clique.</p>
+      <ul class="check tight" style="margin-top:4mm">
+        <li>Link rastreado em cada anúncio</li>
+        <li>Relatório de vendas por campanha</li>
+        <li>Verba ajustada pelo que vende</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>13</span></div>
+</section>
+
+<!-- 14. ROADMAP -->
+<section class="slide dark">
+  <div class="head"><div class="eyebrow" style="color:#fdba74">O que vem a seguir</div><h2>Próximas evoluções</h2></div>
+  <div class="grid2" style="gap:5mm">
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:2mm"><h3 style="margin:0">Impressoras integradas direto</h3><span class="tag soon">Em desenvolvimento</span></div>
+      <p>Impressão automática da comanda quando o pedido é aceito, sem clicar em imprimir. Suporte a impressoras térmicas USB e de rede (ESC/POS), com uma via para a cozinha, outra para o balcão e outra para o bar — cada uma recebendo só os itens dela.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:2mm"><h3 style="margin:0">App do garçom</h3><span class="tag soon">Planejado</span></div>
+      <p>O garçom anota o pedido da mesa pelo celular e ele cai direto no PDV e na impressora da cozinha. Comanda por mesa, transferência de mesa, divisão de conta e fechamento com Pix ou cartão.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:2mm"><h3 style="margin:0">Tempo de preparo estimado × real</h3><span class="tag soon">Planejado</span></div>
+      <p>Medição automática de cada etapa (aceite, preparo, pronto, saída e entrega), comparando o prometido ao cliente com o real. Alerta de atraso, média por produto e por horário para ajustar equipe e cardápio.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:2mm"><h3 style="margin:0">ROI e notificações automáticas</h3><span class="tag soon">Planejado</span></div>
+      <p>Importação do investimento das plataformas de anúncio para calcular ROAS e lucro por campanha. Notificações push no celular do dono e mensagens automáticas de status para o cliente pelo WhatsApp.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:2mm"><h3 style="margin:0">Pagamentos reais e domínio próprio</h3><span class="tag soon">Próxima etapa</span></div>
+      <p>Conexão com gateway de pagamento para Pix e cartão de verdade, repasse automático ao restaurante e cardápio no domínio do próprio restaurante (ex.: pedir.seurestaurante.com.br).</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between; align-items:center; margin-bottom:2mm"><h3 style="margin:0">Fidelidade e recompra</h3><span class="tag soon">Planejado</span></div>
+      <p>Cashback e cupom automático para quem não pede há algum tempo, campanhas por WhatsApp para a base de clientes do restaurante e desconto de aniversário.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>14</span></div>
+</section>
+
+<!-- 15. COMPARATIVO + PLANO -->
+<section class="slide">
+  <div class="row" style="gap:9mm; flex:1">
+    <div class="grow">
+      <div class="eyebrow">Comparativo</div>
+      <h2 style="margin-bottom:5mm">Canal próprio que se paga</h2>
+      <table class="cmp">
+        <tr><th></th><th>Cardápio Pro</th><th>Marketplaces</th><th>Cardápios genéricos</th></tr>
+        <tr><td>Comissão por pedido</td><td class="y">0%</td><td class="n">Alta</td><td>Varia</td></tr>
+        <tr><td>Visual com a marca do restaurante</td><td class="y">Completo</td><td class="n">Não</td><td>Básico</td></tr>
+        <tr><td>Landing page para anúncios</td><td class="y">Inclusa</td><td class="n">Não</td><td class="n">Não</td></tr>
+        <tr><td>Venda rastreada por campanha</td><td class="y">Sim</td><td class="n">Não</td><td class="n">Não</td></tr>
+        <tr><td>Pix integrado e conferido</td><td class="y">Sim</td><td>Sim</td><td>Às vezes</td></tr>
+        <tr><td>PDV com kanban e comanda</td><td class="y">Sim</td><td>Parcial</td><td>Parcial</td></tr>
+        <tr><td>Dados e contato do cliente</td><td class="y">São do restaurante</td><td class="n">Da plataforma</td><td>Parcial</td></tr>
+      </table>
+      <div class="card" style="margin-top:6mm; background:var(--brand-soft); border-color:#fed7aa">
+        <h3>Simulação ilustrativa</h3>
+        <p>Restaurante com <strong>1.300 pedidos/mês</strong> e ticket médio de <strong>R$ 80</strong> (R$ 104 mil/mês). Com comissão de 20%, iriam cerca de <strong>R$ 20.800 por mês</strong> para a plataforma. No canal próprio: <strong>R$ 130</strong> de mensalidade + taxa apenas sobre o que for pago online.</p>
+      </div>
+    </div>
+    <div style="width:86mm; flex:none">
+      <div class="card" style="border:2px solid var(--brand); padding:7mm">
+        <span class="tag">Plano Essencial</span>
+        <div style="margin:4mm 0 1mm"><span style="font-size:30pt; font-weight:800; letter-spacing:-.02em">R$ 130</span><span style="color:var(--muted)"> /mês</span></div>
+        <p style="margin-bottom:4mm">Por restaurante. Sem comissão por pedido; taxa apenas sobre pagamentos online.</p>
+        <ul class="check tight">
+          <li>Cardápio digital e landing page</li>
+          <li>PDV com pedidos ao vivo, kanban e comanda</li>
+          <li>Pix e cartão online integrados</li>
+          <li>Links rastreados e relatórios de funil</li>
+          <li>Cupons, clientes, entregas por bairro</li>
+          <li>Atualizações incluídas</li>
+        </ul>
+        <p class="note" style="margin-top:4mm">Páginas de venda extras e gestão de tráfego pago contratadas à parte.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro</span><span>15</span></div>
+</section>
+
+<!-- 16. FECHAMENTO -->
+<section class="slide cover">
+  <div class="logo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h18"/><path d="M5 11a7 7 0 0 1 14 0"/><path d="M12 4V3"/><path d="M4 15h16l-1.5 5h-13z"/></svg></i>Cardápio<b>Pro</b></div>
+  <div class="row" style="flex:1; align-items:center; gap:10mm">
+    <div class="grow">
+      <div class="eyebrow">Status do projeto</div>
+      <h1 style="font-size:32pt; margin-bottom:5mm">Protótipo funcional,<br/><span class="hl">pronto para demonstrar.</span></h1>
+      <p class="lead" style="margin-bottom:6mm">Todas as telas desta apresentação são do sistema rodando: cardápio, checkout com Pix, PDV, painel do dono e administração da plataforma, com 6 restaurantes de exemplo e 90 dias de pedidos simulados.</p>
+      <div class="grid3" style="max-width:170mm">
+        <div class="kpi"><b>3 visões</b><span>cliente, restaurante e plataforma</span></div>
+        <div class="kpi"><b>25+ telas</b><span>no celular e no computador</span></div>
+        <div class="kpi"><b>Próximo passo</b><span>backend, Pix real e impressoras</span></div>
+      </div>
+    </div>
+    <div style="position:relative; width:100mm; height:140mm; flex:none">
+      <div class="phone" style="position:absolute; right:0; top:0; width:48mm"><img src="../prints/m12-acompanhamento-em-preparo.png" /></div>
+      <div class="phone sm" style="position:absolute; left:0; bottom:0; width:44mm"><img src="../prints/d07-painel-mobile-pedidos.png" /></div>
+    </div>
+  </div>
+  <div class="footer"><span>Cardápio Pro · Cardápio digital, PDV e marketing com rastreamento</span><span>16</span></div>
+</section>
+
+</body>
+</html>

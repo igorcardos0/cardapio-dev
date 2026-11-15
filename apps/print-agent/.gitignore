@@ -1,0 +1,6 @@
+dist
+node_modules
+agent.config.json
+saida-teste
+*.log
+iniciar-agente.bat

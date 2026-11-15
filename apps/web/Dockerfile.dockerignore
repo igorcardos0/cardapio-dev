@@ -1,0 +1,15 @@
+# usado pelo BuildKit para `docker build -f apps/web/Dockerfile .` (contexto = raiz)
+**/node_modules
+**/.next
+**/dist
+**/.turbo
+**/*.tsbuildinfo
+**/.env*
+!**/.env.example
+.git
+.claude
+.playwright-mcp
+apresentacao
+prints
+docs
+apps/api

@@ -1,0 +1,8 @@
+{
+  "apiUrl": "https://api.seudominio.com.br",
+  "token": "cole-aqui-o-token-gerado-no-painel",
+  "pollMs": 2000,
+  "codepage": "cp860",
+  "windowsModo": "raw",
+  "logArquivo": "agente.log"
+}
